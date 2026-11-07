@@ -197,10 +197,10 @@ in {
 
     pcscd.enable = true;
 
-    ollama = {
-      enable = true;
-      package = pkgs.ollama-cuda; # Use the CUDA-built package
-    };
+    # ollama = {
+    #   enable = true;
+    #   package = pkgs.ollama-cuda; # Use the CUDA-built package
+    # };
 
     # Configure keymap in X11
     xserver = {
@@ -412,7 +412,6 @@ in {
     # };
     pki.caCertificateBlacklist = [
       "Comodo AAA Services root"
-      "emSign ECC Root CA - G3"
     ];
   };
 
@@ -502,6 +501,8 @@ in {
         # swaylock
         # swayosd
         # swww
+        # terraform
+        # terraform-ls
         # transmission
         # unstable.devbox
         # unstable.ollama
@@ -552,9 +553,6 @@ in {
         diagnostic-languageserver
         diffnav # A git diff pager based on delta but with a file tree, à la GitHub.
         discord
-        gnome-network-displays
-        uxplay
-        sunshine
         distrobox
         dive # Docker A tool for exploring each layer in a docker image
         dmidecode
@@ -595,6 +593,7 @@ in {
         git
         glow
         gnome-keyring
+        gnome-network-displays
         gnumake
         gnuplot # benchmark tests
         go # The Go programming language
@@ -720,7 +719,6 @@ in {
         ruff
         sass
         sd # sed replacement
-        secretspec
         selectdefaultapplication
         shellcheck
         shfmt
@@ -739,6 +737,7 @@ in {
         steampipe # Zero-ETL, infinite possibilities. Live query APIs, code & more with SQL. No DB required.
         stylelint
         stylua
+        sunshine
         swagger-codegen
         sxiv
         sysctl
@@ -747,13 +746,10 @@ in {
         taplo
         tcpdump
         telegram-desktop
-        terraform
-        terraform-ls
         terser
         tflint
         tfsec
         tldr
-        tmate # Instant terminal sharing
         tor-browser
         transmission_4-gtk
         trash-cli
@@ -771,6 +767,7 @@ in {
         unstable.cargo-edit
         unstable.clippy
         unstable.cmake
+        unstable.devenv
         unstable.f2
         unstable.ghostty
         unstable.jq # JSON viewer
@@ -794,6 +791,7 @@ in {
         unzip
         upx
         uv
+        uxplay
         vale
         velero
         vifm
@@ -928,23 +926,23 @@ in {
         package = pkgs.jdk11;
       };
 
-      obs-studio = {
-        enable = true;
-        package = (
-          pkgs.obs-studio.override {
-            cudaSupport = true;
-          }
-        );
-        plugins = with pkgs.obs-studio-plugins; [
-          wlrobs
-          obs-backgroundremoval
-          obs-pipewire-audio-capture
-          # obs-vaapi #optional AMD hardware acceleration
-          obs-gstreamer
-          obs-vkcapture
-        ];
-      };
-
+      # obs-studio = {
+      #   enable = true;
+      #   package = (
+      #     pkgs.obs-studio.override {
+      #       cudaSupport = true;
+      #     }
+      #   );
+      #   plugins = with pkgs.obs-studio-plugins; [
+      #     wlrobs
+      #     obs-backgroundremoval
+      #     obs-pipewire-audio-capture
+      #     # obs-vaapi #optional AMD hardware acceleration
+      #     obs-gstreamer
+      #     obs-vkcapture
+      #   ];
+      # };
+      #
       xplr = {
         enable = true;
         plugins = {

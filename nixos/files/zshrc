@@ -153,3 +153,4 @@ export LS_COLORS=$(vivid generate catppuccin-frappe)
 
 eval "$(ctg autocomplete zsh)"
 eval "$(settingspec autocomplete zsh)"
+eval "$(devenv hook zsh)"
