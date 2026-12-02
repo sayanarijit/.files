@@ -7,11 +7,6 @@
     [
       # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
-
-      /home/sayanarijit/.files/nixos/settings.nix
-
-      # Home manager https://nix-community.github.io/home-manager
-      <home-manager/nixos>
     ];
 
   networking.hostName = "kunai"; # Define your hostname.

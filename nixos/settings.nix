@@ -419,10 +419,8 @@ in {
   # paths it should manage.
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  home-manager.sharedModules = [inputs.noctalia.homeModules.default];
   home-manager.users."${username}" = {
-    imports = [
-      inputs.noctalia.homeModules.default
-    ];
     home = {
       username = username;
       homeDirectory = homedir;
@@ -837,10 +835,6 @@ in {
     };
 
     programs = {
-      noctalia = {
-        enable = true;
-      };
-
       direnv = {
         enable = true;
         nix-direnv.enable = true;

@@ -9,13 +9,8 @@
   intelVaapiHybrid = pkgs.intel-vaapi-driver.override {enableHybridCodec = true;};
 in {
   imports = [
-    # Include the results of the hardware scan.
+    # Hardware scan is host-specific.
     /etc/nixos/hardware-configuration.nix
-
-    /home/sayanarijit/.files/nixos/settings.nix
-
-    # Home manager https://nix-community.github.io/home-manager
-    <home-manager/nixos>
   ];
 
   networking.hostName = "katana"; # Define your hostname.
