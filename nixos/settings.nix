@@ -866,6 +866,7 @@ in {
     };
 
     programs = {
+      noctalia.enable = true;
       direnv = {
         enable = true;
         nix-direnv.enable = true;
