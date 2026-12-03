@@ -10,6 +10,7 @@
       specialArgs = {inherit inputs;};
       modules = [
         config.nixosModules.base
+        config.nixosModules.niri
         config.nixosModules.katana
         inputs.home-manager.nixosModules.default
       ];
@@ -20,6 +21,7 @@
       specialArgs = {inherit inputs;};
       modules = [
         config.nixosModules.base
+        config.nixosModules.niri
         config.nixosModules.kunai
         inputs.home-manager.nixosModules.default
       ];

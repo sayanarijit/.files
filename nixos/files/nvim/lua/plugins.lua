@@ -623,7 +623,7 @@ local wk_mappings = {
   -- },
   {
     "<space>cw",
-    ":tabnew  ~/.files/nixos/files/niri/config.kdl<CR>",
+    ":tabnew  ~/.files/nixos/modules/nixos/niri.nix<CR>",
     desc = "wm cfg",
   },
   { "<space>g", group = "git" },
