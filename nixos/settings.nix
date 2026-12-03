@@ -426,7 +426,7 @@ in {
   home-manager.users."${username}" = {
     homeage = {
       identityPaths = ["~/.ssh/id_rsa" "~/.config/cottage/identity/age"];
-      installationType = "systemd";
+      installationType = "activation";
       file = {
         ".ssh/config" = {
           source = ./files/.secrets/ssh/config.cott.age;
@@ -452,6 +452,8 @@ in {
       homeDirectory = homedir;
 
       file = {
+        ".ssh/id_rsa.pub".source = ./files/.secrets/ssh/id_rsa.pub;
+        ".ssh/id_ed25519.pub".source = ./files/.secrets/ssh/id_ed25519.pub;
         # ".config/i3/config".source = ./files/i3/config;
         # ".config/i3status/config".source = ./files/i3status/config;
         # ".config/alacritty/alacritty.yml".source =

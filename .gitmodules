@@ -1,4 +1,3 @@
 [submodule ".secrets"]
 	path = nixos/files/.secrets
   url = ./nixos/files/.secrets
-  ref = main
