@@ -2,10 +2,7 @@
   description = "NixOS configuration";
 
   inputs = {
-    secrets = {
-      url = "./files/.secrets";
-      flake = false;
-    };
+    self.submodules = true;
 
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # nixpkgs.url = "nixpkgs/nixos-26.11";
@@ -15,6 +12,10 @@
       # url = "github:nix-community/home-manager";
       url = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
       # url = "https://github.com/nix-community/home-manager/archive/release-25.11.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    agenix = {
+      url = "github:ryantm/agenix/0.18.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {

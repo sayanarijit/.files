@@ -30,6 +30,7 @@
 in {
   imports = [
     inputs.noctalia-greeter.nixosModules.default
+    inputs.agenix.nixosModules.default
   ];
   nix = {
     settings = {
@@ -415,6 +416,32 @@ in {
     ];
   };
 
+  age = {
+    identityPaths = ["${homedir}/.config/cottage/identity/age" "${homedir}/.ssh/id_rsa"];
+    secrets = {
+      pypirc = {
+        file = ./files/.secrets/pypirc.cott.age;
+        path = "${homedir}/.pypirc";
+        owner = username;
+      };
+      npmrc = {
+        file = ./files/.secrets/npmrc.cott.age;
+        path = "${homedir}/.npmrc";
+        owner = username;
+      };
+      ssh_config = {
+        file = ./files/.secrets/ssh/config.cott.age;
+        path = "${homedir}/.ssh/config";
+        owner = username;
+      };
+      ssh_id_ed25519 = {
+        file = ./files/.secrets/ssh/id_ed25519.cott.age;
+        path = "${homedir}/.ssh/id_ed25519";
+        owner = username;
+      };
+    };
+  };
+
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home-manager.useGlobalPkgs = true;
@@ -428,12 +455,8 @@ in {
       homeDirectory = homedir;
 
       file = {
-        ".pypirc".source = "${inputs.secrets}/pypirc";
-        ".npmrc".source = "${inputs.secrets}/npmrc";
-        ".ssh/config".source = "${inputs.secrets}/ssh/config";
-        ".ssh/id_rsa.pub".source = "${inputs.secrets}/ssh/id_rsa.pub";
-        ".ssh/id_ed25519".source = "${inputs.secrets}/ssh/id_ed25519";
-        ".ssh/id_ed25519.pub".source = "${inputs.secrets}/ssh/id_ed25519.pub";
+        ".ssh/id_rsa.pub".source = ./files/ssh/id_rsa.pub;
+        ".ssh/id_ed25519.pub".source = ./files/ssh/id_ed25519.pub;
         # ".config/i3/config".source = ./files/i3/config;
         # ".config/i3status/config".source = ./files/i3status/config;
         # ".config/alacritty/alacritty.yml".source =

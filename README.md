@@ -12,12 +12,11 @@ Install NixOS normally and generate `/etc/nixos/hardware-configuration.nix`. Ena
 nix --extra-experimental-features 'nix-command flakes' flake --help
 ```
 
-### 2. Clone this repository and decrypt secrets
+### 2. Clone this repository
 
 ```bash
 cd
 git clone git@github.com:sayanarijit/.files.git ~/.files
-nix run nixpkgs#uv run ctg decrypt
 ```
 
 The NixOS flake is in `nixos/`.
