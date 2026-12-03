@@ -144,7 +144,7 @@ in {
   systemd = {
     network.wait-online.enable = false; # Optimize boot time by not waiting for network
     user.services.rclone-gdrive = {
-      enable = true;
+      enable = false;
       description = "Google Drive mount using rclone";
       after = ["network-online.target"];
       wantedBy = ["default.target"];
