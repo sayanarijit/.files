@@ -37,6 +37,26 @@
         "url": "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz"
       }
     },
+    "homeage": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1669234151,
+        "narHash": "sha256-TwT87E3m2TZLgwYJESlype14HxUOrRGojPM5C2akrMg=",
+        "owner": "jordanisaacs",
+        "repo": "homeage",
+        "rev": "02bfe4ca06962d222e522fff0240c93946b20278",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jordanisaacs",
+        "repo": "homeage",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -54,11 +74,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796098639,
-        "narHash": "sha256-DsBQeSnGpnsa21R1qpsYawMA/PGbRDlV4y7VXYTH5xs=",
-        "rev": "8c5f4a7eea85fbc561588082cbc4da65305f3cda",
+        "lastModified": 1796214477,
+        "narHash": "sha256-ZObsgHd2N7Qsy3bofHrALI6B64LeCo+rVyVls86RaCs=",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15522.8c5f4a7eea85/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15577.02c2b5b48355/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -135,6 +155,7 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
+        "homeage": "homeage",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",

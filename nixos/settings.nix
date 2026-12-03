@@ -419,8 +419,34 @@ in {
   # paths it should manage.
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.sharedModules = [inputs.noctalia.homeModules.default];
+  home-manager.sharedModules = [
+    inputs.noctalia.homeModules.default
+    inputs.homeage.homeManagerModules.homeage
+  ];
   home-manager.users."${username}" = {
+    homeage = {
+      identityPaths = ["~/.ssh/id_rsa" "~/.config/cottage/identity/age"];
+      installationType = "systemd";
+      file = {
+        ".ssh/config" = {
+          source = ./files/.secrets/ssh/config.cott.age;
+          symlinks = [".ssh/config"];
+        };
+        ".ssh/id_ed25519" = {
+          source = ./files/.secrets/ssh/id_ed25519.cott.age;
+          symlinks = [".ssh/id_ed25519"];
+        };
+        ".pypirc" = {
+          source = ./files/.secrets/pypirc.cott.age;
+          symlinks = [".pypirc"];
+        };
+        ".npmrc" = {
+          source = ./files/.secrets/npmrc.cott.age;
+          symlinks = [".npmrc"];
+        };
+      };
+    };
+
     home = {
       username = username;
       homeDirectory = homedir;

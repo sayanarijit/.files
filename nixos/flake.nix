@@ -2,6 +2,8 @@
   description = "NixOS configuration";
 
   inputs = {
+    self.submodules = true;
+
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs.url = "nixpkgs/nixos-26.05";
@@ -10,6 +12,10 @@
       # url = "github:nix-community/home-manager";
       url = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
       # url = "https://github.com/nix-community/home-manager/archive/release-25.11.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    homeage = {
+      url = "github:jordanisaacs/homeage";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
@@ -24,7 +30,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-
     import-tree.url = "github:vic/import-tree";
   };
 
