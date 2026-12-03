@@ -17,10 +17,6 @@
       # url = "https://github.com/nix-community/home-manager/archive/release-25.11.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    homeage = {
-      url = "github:jordanisaacs/homeage";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -421,38 +421,18 @@ in {
   home-manager.useUserPackages = true;
   home-manager.sharedModules = [
     inputs.noctalia.homeModules.default
-    inputs.homeage.homeManagerModules.homeage
   ];
   home-manager.users."${username}" = {
-    homeage = {
-      identityPaths = ["~/.ssh/id_rsa" "~/.config/cottage/identity/age"]; # manually copy
-      installationType = "activation";
-      file = {
-        ".ssh/config" = {
-          source = "${inputs.secrets}/ssh/config.cott.age";
-          symlinks = [".ssh/config"];
-        };
-        ".ssh/id_ed25519" = {
-          source = "${inputs.secrets}/ssh/id_ed25519.cott.age";
-          symlinks = [".ssh/id_ed25519"];
-        };
-        ".pypirc" = {
-          source = "${inputs.secrets}/pypirc.cott.age";
-          symlinks = [".pypirc"];
-        };
-        ".npmrc" = {
-          source = "${inputs.secrets}/npmrc.cott.age";
-          symlinks = [".npmrc"];
-        };
-      };
-    };
-
     home = {
       username = username;
       homeDirectory = homedir;
 
       file = {
+        ".pypirc".source = "${inputs.secrets}/pypirc";
+        ".npmrc".source = "${inputs.secrets}/npmrc";
+        ".ssh/config".source = "${inputs.secrets}/ssh/config";
         ".ssh/id_rsa.pub".source = "${inputs.secrets}/ssh/id_rsa.pub";
+        ".ssh/id_ed25519".source = "${inputs.secrets}/ssh/id_ed25519";
         ".ssh/id_ed25519.pub".source = "${inputs.secrets}/ssh/id_ed25519.pub";
         # ".config/i3/config".source = ./files/i3/config;
         # ".config/i3status/config".source = ./files/i3status/config;
