@@ -134,8 +134,21 @@
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
-        "noctalia-greeter": "noctalia-greeter"
+        "noctalia-greeter": "noctalia-greeter",
+        "secrets": "secrets"
       }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "path": "./files/.secrets",
+        "type": "path"
+      },
+      "original": {
+        "path": "./files/.secrets",
+        "type": "path"
+      },
+      "parent": []
     }
   },
   "root": "root",

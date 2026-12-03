@@ -425,23 +425,23 @@ in {
   ];
   home-manager.users."${username}" = {
     homeage = {
-      identityPaths = ["~/.ssh/id_rsa" "~/.config/cottage/identity/age"];
+      identityPaths = ["~/.ssh/id_rsa" "~/.config/cottage/identity/age"]; # manually copy
       installationType = "activation";
       file = {
         ".ssh/config" = {
-          source = ./files/.secrets/ssh/config.cott.age;
+          source = "${inputs.secrets}/ssh/config.cott.age";
           symlinks = [".ssh/config"];
         };
         ".ssh/id_ed25519" = {
-          source = ./files/.secrets/ssh/id_ed25519.cott.age;
+          source = "${inputs.secrets}/ssh/id_ed25519.cott.age";
           symlinks = [".ssh/id_ed25519"];
         };
         ".pypirc" = {
-          source = ./files/.secrets/pypirc.cott.age;
+          source = "${inputs.secrets}/pypirc.cott.age";
           symlinks = [".pypirc"];
         };
         ".npmrc" = {
-          source = ./files/.secrets/npmrc.cott.age;
+          source = "${inputs.secrets}/npmrc.cott.age";
           symlinks = [".npmrc"];
         };
       };
@@ -452,8 +452,8 @@ in {
       homeDirectory = homedir;
 
       file = {
-        ".ssh/id_rsa.pub".source = ./files/.secrets/ssh/id_rsa.pub;
-        ".ssh/id_ed25519.pub".source = ./files/.secrets/ssh/id_ed25519.pub;
+        ".ssh/id_rsa.pub".source = "${inputs.secrets}/ssh/id_rsa.pub";
+        ".ssh/id_ed25519.pub".source = "${inputs.secrets}/ssh/id_ed25519.pub";
         # ".config/i3/config".source = ./files/i3/config;
         # ".config/i3status/config".source = ./files/i3status/config;
         # ".config/alacritty/alacritty.yml".source =

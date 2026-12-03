@@ -2,7 +2,10 @@
   description = "NixOS configuration";
 
   inputs = {
-    self.submodules = true;
+    secrets = {
+      url = "./files/.secrets";
+      flake = false;
+    };
 
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # nixpkgs.url = "nixpkgs/nixos-26.11";
