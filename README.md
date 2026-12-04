@@ -38,19 +38,19 @@ Impure evaluation is required because the host modules import `/etc/nixos/hardwa
 ```bash
 cd ~/.files
 nix flake check ./nixos --impure
-sudo nixos-rebuild switch --flake ~/.files/nixos#katana --impure --sudo
+nixos-rebuild switch --flake ~/.files/nixos#katana --impure --sudo
 ```
 
 To build another declared host, substitute its name in the final command, for example:
 
 ```bash
-sudo nixos-rebuild switch --flake ~/.files/nixos#kunai --impure --sudo
+nixos-rebuild switch --flake ~/.files/nixos#kunai --impure --sudo
 ```
 
 Later, update the current host with:
 
 ```bash
-sudo nixos-rebuild switch --flake ~/.files/nixos#$(hostname) --impure --sudo
+nixos-rebuild switch --flake ~/.files/nixos#$(hostname) --impure --sudo
 ```
 
 ### 5. Verify
