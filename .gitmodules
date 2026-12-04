@@ -1,3 +1,4 @@
 [submodule "nixos/files/.secrets"]
-	path = nixos/files/.secrets
-  url = git@github.com:sayanarijit/.secrets.git
+  path = nixos/files/.secrets
+  url = ssh://git@github.com/sayanarijit/.secrets.git
+  branch = main
