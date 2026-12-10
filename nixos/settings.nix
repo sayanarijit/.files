@@ -416,7 +416,7 @@ in {
   };
 
   age = {
-    identityPaths = ["${homedir}/.config/cottage/identity/age" "${homedir}/.ssh/id_rsa"];
+    identityPaths = ["${homedir}/.config/cottage/identity/agepq"];
     secrets = {
       pypirc = {
         file = ./files/.secrets/pypirc.cott.age;
@@ -841,6 +841,7 @@ in {
         wlsunset
         wpaperd
         wrk # Modern HTTP benchmarking tool improved
+        xan # The CSV magician
         xclip
         xdotool
         xleak # A fast terminal Excel viewer with an interactive TUI. Features full-text search, formula display, lazy loading for large files, clipboard support, and export to CSV/JSON. Built with Rust and ratatui.
